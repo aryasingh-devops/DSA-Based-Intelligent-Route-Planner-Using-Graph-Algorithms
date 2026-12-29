@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore fastest, shortest, lowest-toll, and eco-friendly routes on a dynamic sample city network."
+    />
+    <title>Wayfinder — Intelligent Route Planner</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Wayfinder home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg>
+          </span>
+          <span>wayfinder<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="network-status"><span></span> Demo network online</span>
+          <span class="topbar-divider"></span>
+          <span class="version-label">GRAPH LAB <b>01</b></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> SMARTER ROUTES, MADE VISIBLE</p>
+            <h1>Every journey has<br />a <span>better way.</span></h1>
+            <p class="intro-description">
+              Explore a city-sized road network. Compare route strategies and see how
+              traffic and road closures change the way there.
+            </p>
+          </div>
+          <div class="algorithm-badge">
+            <span class="algorithm-badge-icon" aria-hidden="true">⌘</span>
+            <span><b>Powered by graph algorithms</b><small>Dijkstra · A* · Multi-objective</small></span>
+          </div>
+        </section>
+
+        <section class="planner" aria-label="Route planner">
+          <aside class="control-panel">
+            <div class="panel-heading">
+              <span class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg>
+              </span>
+              <div><h2>Plan a route</h2><p>Choose your journey preferences</p></div>
+            </div>
+
+            <div class="location-fields">
+              <label class="field-label" for="origin">FROM</label>
+              <div class="location-field">
+                <span class="location-dot origin-dot" aria-hidden="true"></span>
+                <select id="origin" aria-label="Starting point"></select>
+              </div>
+              <div class="location-connector" aria-hidden="true"></div>
+              <label class="field-label destination-label" for="destination">TO</label>
+              <div class="location-field">
+                <span class="location-dot destination-dot" aria-hidden="true"></span>
+                <select id="destination" aria-label="Destination"></select>
+              </div>
+            </div>
+
+            <div class="section-rule"></div>
+            <fieldset class="objective-fieldset">
+              <legend>ROUTE PRIORITY</legend>
+              <div class="objective-grid">
+                <label class="objective-option">
+                  <input type="radio" name="objective" value="time" checked />
+                  <span class="objective-card"><span class="objective-icon">◷</span><b>Fastest</b><small>By travel time</small></span>
+                </label>
+                <label class="objective-option">
+                  <input type="radio" name="objective" value="distance" />
+                  <span class="objective-card"><span class="objective-icon">↗</span><b>Shortest</b><small>By distance</small></span>
+                </label>
+                <label class="objective-option">
+                  <input type="radio" name="objective" value="tolls" />
+                  <span class="objective-card"><span class="objective-icon">＄</span><b>Low tolls</b><small>Save on tolls</small></span>
+                </label>
+                <label class="objective-option">
+                  <input type="radio" name="objective" value="eco" />
+                  <span class="objective-card"><span class="objective-icon">♧</span><b>Eco</b><small>Lower-impact roads</small></span>
+                </label>
+                <label class="objective-option objective-option-wide">
+                  <input type="radio" name="objective" value="balanced" />
+                  <span class="objective-card"><span class="objective-icon">◈</span><b>Balanced</b><small>Trade off time, distance &amp; tolls</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="section-rule dynamics-rule"></div>
+            <div class="dynamics-heading">
+              <div><h3>Live conditions</h3><p>Adjust the network in real time</p></div>
+              <span class="live-pill"><span></span> LIVE</span>
+            </div>
+            <label class="toggle-row" for="traffic">
+              <span class="toggle-icon traffic-icon" aria-hidden="true">⌁</span>
+              <span class="toggle-copy"><b>Rush-hour traffic</b><small>Slows the avenue by 50%</small></span>
+              <input class="switch" id="traffic" type="checkbox" />
+            </label>
+            <label class="toggle-row" for="closure">
+              <span class="toggle-icon closure-icon" aria-hidden="true">⊘</span>
+              <span class="toggle-copy"><b>Close shortcut</b><small>Simulate a road closure</small></span>
+              <input class="switch" id="closure" type="checkbox" />
+            </label>
+            <button class="route-button" id="route-button" type="button">
+              <span>Find best route</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <p class="error-message" id="error-message" role="alert" hidden></p>
+          </aside>
+
+          <section class="map-panel" aria-label="Route map and results">
+            <div class="map-toolbar">
+              <div class="map-title">
+                <span class="map-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg></span>
+                <span><b>Sample City</b><small>Interactive road network</small></span>
+              </div>
+              <span class="map-legend"><i></i> Suggested route</span>
+            </div>
+            <div class="map-canvas" id="map-canvas">
+              <div class="map-grid" aria-hidden="true"></div>
+              <svg id="route-map" viewBox="0 0 680 510" role="img" aria-label="Schematic map of the sample city with the selected route"></svg>
+              <div class="map-scale"><span></span> 300 m</div>
+              <div class="map-credit">SCHEMATIC NETWORK · NOT TO SCALE</div>
+            </div>
+            <div class="route-summary" aria-live="polite">
+              <div class="summary-title"><span class="summary-check" aria-hidden="true">✓</span><span><b id="route-label">Recommended route</b><small id="route-subtitle">Calculating best path…</small></span></div>
+              <div class="summary-metrics">
+                <div class="metric"><span>EST. TIME</span><b id="metric-time">—</b></div>
+                <div class="metric"><span>DISTANCE</span><b id="metric-distance">—</b></div>
+                <div class="metric"><span>TOLL GATES</span><b id="metric-tolls">—</b></div>
+                <div class="metric"><span>INTERSECTIONS</span><b id="metric-stops">—</b></div>
+              </div>
+            </div>
+            <div class="map-footer">
+              <span><b id="node-count">25</b> intersections <i></i> <b id="road-count">—</b> road segments</span>
+              <span><span class="algorithm-indicator"></span><b id="algorithm-label">A*</b> route search</span>
+            </div>
+          </section>
+        </section>
+
+        <section class="insight-strip" aria-label="How the planner works">
+          <div class="insight-item"><span class="insight-number">01</span><span><b>Model the city</b><small>Intersections are nodes. Roads are weighted edges.</small></span></div>
+          <div class="insight-divider"></div>
+          <div class="insight-item"><span class="insight-number">02</span><span><b>Choose an objective</b><small>Swap the edge cost without changing the graph.</small></span></div>
+          <div class="insight-divider"></div>
+          <div class="insight-item"><span class="insight-number">03</span><span><b>Adapt to change</b><small>Live conditions update costs before every search.</small></span></div>
+        </section>
+      </main>
+      <footer class="page-footer"><span>WAYFINDER <span class="brand-period">·</span> GRAPH ALGORITHM EXPLORER</span><span>Built on a reproducible 5 × 5 synthetic city grid</span></footer>
+    </div>
+  </body>
+</html>
